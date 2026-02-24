@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LockMate — Discipline Engineered</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-lock">🔒</span>
+      <span class="brand-name">LOCKMATE</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#oath">KaizenOath</a></li>
+      <li><a href="#scoring">Scoring</a></li>
+      <li><a href="#leagues">Leagues</a></li>
+      <li><a href="#tiers">Tiers</a></li>
+    </ul>
+    <button class="nav-cta" id="navCta">Get Access</button>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#hero" class="mob-link">Home</a></li>
+      <li><a href="#oath" class="mob-link">KaizenOath</a></li>
+      <li><a href="#scoring" class="mob-link">Scoring</a></li>
+      <li><a href="#leagues" class="mob-link">Leagues</a></li>
+      <li><a href="#tiers" class="mob-link">Tiers</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-noise"></div>
+    <div class="hero-content">
+      <div class="hero-tag">ACCOUNTABILITY — ENGINEERED</div>
+      <h1 class="hero-title">
+        <span class="line1">LOCK</span>
+        <span class="line2">YOUR</span>
+        <span class="line3">SELF <span class="accent-in">IN.</span></span>
+      </h1>
+      <p class="hero-sub">Set your KaizenOath. Compete with people you know. Rise through tiers. Never let your discipline slip again.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="heroBtn">Start Your Oath</button>
+        <button class="btn-ghost" id="heroLearnBtn">See How It Works</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><span class="stat-num" data-target="12400">0</span><span class="stat-lbl">Active Users</span></div>
+        <div class="stat-pill"><span class="stat-num" data-target="98">0</span><span class="stat-lbl">% Retention</span></div>
+        <div class="stat-pill"><span class="stat-num" data-target="340">0</span><span class="stat-lbl">Active Leagues</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="screen-header">
+            <span class="screen-logo">🔒 LockMate</span>
+            <span class="screen-badge gold">Gold</span>
+          </div>
+          <div class="screen-score-ring">
+            <svg viewBox="0 0 120 120" class="ring-svg">
+              <circle cx="60" cy="60" r="50" class="ring-bg"/>
+              <circle cx="60" cy="60" r="50" class="ring-fill" id="heroRing"/>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-val" id="heroRingVal">78</span>
+              <span class="ring-lbl">WPS</span>
+            </div>
+          </div>
+          <div class="screen-chart">
+            <canvas id="heroChart" width="220" height="80"></canvas>
+          </div>
+          <div class="screen-footer">
+            <span class="streak-badge">🔥 14-day streak</span>
+            <span class="integrity-lbl">Integrity: <b>742</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OATH SECTION -->
+  <section class="section oath-section" id="oath">
+    <div class="section-label">THE FOUNDATION</div>
+    <h2 class="section-title">Your <span class="accent">KaizenOath</span></h2>
+    <p class="section-desc">Define the conditions you commit to. LockMate enforces them in real-time — at the app level, browser level, and system level.</p>
+
+    <div class="oath-builder">
+      <div class="oath-card active" data-cat="apps">
+        <div class="oath-icon">📵</div>
+        <div class="oath-info">
+          <h3>App Blocking</h3>
+          <p>Foreground app detection via Accessibility Service with real-time violation triggers.</p>
+        </div>
+        <div class="oath-toggle" data-active="true"></div>
+      </div>
+      <div class="oath-card" data-cat="web">
+        <div class="oath-icon">🌐</div>
+        <div class="oath-info">
+          <h3>Web Domain Filter</h3>
+          <p>Local VPN-based DNS filtering blocks social domains even in browsers.</p>
+        </div>
+        <div class="oath-toggle" data-active="false"></div>
+      </div>
+      <div class="oath-card" data-cat="tamper">
+        <div class="oath-icon">🛡️</div>
+        <div class="oath-info">
+          <h3>Tamper Detection</h3>
+          <p>Detects VPN disabling, accessibility off, uninstall attempts — all trigger violation.</p>
+        </div>
+        <div class="oath-toggle" data-active="false"></div>
+      </div>
+      <div class="oath-card" data-cat="schedule">
+        <div class="oath-icon">⏱️</div>
+        <div class="oath-info">
+          <h3>Session Scheduling</h3>
+          <p>Set active hours. LockMate only enforces during your defined lock window.</p>
+        </div>
+        <div class="oath-toggle" data-active="false"></div>
+      </div>
+    </div>
+
+    <div class="oath-preview">
+      <div class="preview-title">Current Oath Preview</div>
+      <div class="preview-tags" id="oathTags">
+        <span class="otag active-tag">📵 App Blocking</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORING SECTION -->
+  <section class="section scoring-section" id="scoring">
+    <div class="section-label">THE ENGINE</div>
+    <h2 class="section-title">How <span class="accent">Points</span> Work</h2>
+
+    <div class="scoring-grid">
+      <div class="scoring-formula">
+        <div class="formula-box">
+          <div class="formula-label">Weekly Performance Score</div>
+          <div class="formula-eq">
+            WPS = <span class="f-green">(Adherence% × 100)</span> – <span class="f-red">(Penalty × Violations)</span>
+          </div>
+          <div class="formula-example">
+            <div class="fe-row"><span>Adherence</span><span class="fe-val">90%</span></div>
+            <div class="fe-row"><span>Violations</span><span class="fe-val fe-red">2</span></div>
+            <div class="fe-row"><span>Penalty Weight</span><span class="fe-val">10</span></div>
+            <div class="fe-row total"><span>WPS</span><span class="fe-val fe-green">= 70</span></div>
+          </div>
+          <div class="formula-cap">Capped between <b>-100</b> and <b>+100</b></div>
+        </div>
+
+        <div class="violation-levels">
+          <div class="vl-title">Violation Escalation</div>
+          <div class="vl-row lv1">
+            <span class="lv-badge">Lv 1</span>
+            <span>App opened</span>
+            <span class="lv-pts">−5 pts</span>
+          </div>
+          <div class="vl-row lv2">
+            <span class="lv-badge">Lv 2</span>
+            <span>Repeated in 10 min</span>
+            <span class="lv-pts">−10 pts</span>
+          </div>
+          <div class="vl-row lv3">
+            <span class="lv-badge">Lv 3</span>
+            <span>Tampering detected</span>
+            <span class="lv-pts">−20 pts + integrity</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="live-scorer">
+        <div class="ls-title">Live Scorer Demo</div>
+        <div class="ls-controls">
+          <div class="ls-ctrl-row">
+            <label>Adherence %</label>
+            <input type="range" id="adherenceSlider" min="0" max="100" value="90"/>
+            <span class="ls-val" id="adherenceVal">90</span>
+          </div>
+          <div class="ls-ctrl-row">
+            <label>Violations</label>
+            <div class="viol-btns">
+              <button class="vb-btn" id="violDec">−</button>
+              <span class="ls-val" id="violVal">2</span>
+              <button class="vb-btn" id="violInc">+</button>
+            </div>
+          </div>
+          <div class="ls-ctrl-row">
+            <label>Penalty Weight</label>
+            <input type="range" id="penaltySlider" min="5" max="25" value="10"/>
+            <span class="ls-val" id="penaltyVal">10</span>
+          </div>
+        </div>
+        <div class="ls-result">
+          <div class="ls-wps-label">Your WPS</div>
+          <div class="ls-wps-ring">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" class="ls-ring-bg"/>
+              <circle cx="50" cy="50" r="40" class="ls-ring-fill" id="lsRingFill"/>
+            </svg>
+            <span class="ls-wps-val" id="lsWpsVal">70</span>
+          </div>
+          <div class="ls-zone" id="lsZone">Promotion Zone 🚀</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD / LEAGUE SECTION -->
+  <section class="section leagues-section" id="leagues">
+    <div class="section-label">THE COMPETITION</div>
+    <h2 class="section-title"><span class="accent">Leagues</span> &amp; Boards</h2>
+    <p class="section-desc">Compete with friends, your town, or people grinding the same goal. The scoreboard is public, the pressure is real.</p>
+
+    <div class="leagues-layout">
+      <div class="league-tabs">
+        <button class="ltab active" data-tab="friends">Friends</button>
+        <button class="ltab" data-tab="town">My Town</button>
+        <button class="ltab" data-tab="goal">Same Goal</button>
+        <button class="ltab" data-tab="group">Group Graph</button>
+      </div>
+
+      <div class="league-panel" id="leaguePanel">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="week-summary">
+        <div class="ws-card top">
+          <div class="ws-icon">🏆</div>
+          <div class="ws-info"><b>This Week's Leader</b><span id="weekLeader">Alex K.</span></div>
+          <div class="ws-pts" id="weekLeaderPts">+94 WPS</div>
+        </div>
+        <div class="ws-card revival">
+          <div class="ws-icon">🔄</div>
+          <div class="ws-info"><b>Most Revived</b><span id="weekRevived">Jordan M.</span></div>
+          <div class="ws-pts improved" id="weekRevivedPts">+42% comeback</div>
+        </div>
+        <div class="ws-card improved">
+          <div class="ws-icon">📈</div>
+          <div class="ws-info"><b>Most Improved</b><span id="weekImproved">Sam T.</span></div>
+          <div class="ws-pts" id="weekImprovedPts">+61 WPS jump</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIERS SECTION -->
+  <section class="section tiers-section" id="tiers">
+    <div class="section-label">THE LADDER</div>
+    <h2 class="section-title">Climb the <span class="accent">Tiers</span></h2>
+    <p class="section-desc">Every 8 weeks seasons reset. Top players are seeded back. The ladder is always open.</p>
+
+    <div class="tiers-track">
+      <div class="tier-node" data-tier="bronze">
+        <div class="tier-icon">🥉</div>
+        <div class="tier-name">Bronze</div>
+        <div class="tier-req">Starting tier</div>
+        <div class="tier-unlock">Custom graph themes</div>
+        <div class="tier-arrow">→</div>
+      </div>
+      <div class="tier-node" data-tier="silver">
+        <div class="tier-icon">🥈</div>
+        <div class="tier-name">Silver</div>
+        <div class="tier-req">Top 20% Bronze</div>
+        <div class="tier-unlock">Private leagues + analytics</div>
+        <div class="tier-arrow">→</div>
+      </div>
+      <div class="tier-node" data-tier="gold">
+        <div class="tier-icon">🥇</div>
+        <div class="tier-name">Gold</div>
+        <div class="tier-req">Integrity ≥ 600</div>
+        <div class="tier-unlock">Forgiveness Token + Heatmaps</div>
+        <div class="tier-arrow">→</div>
+      </div>
+      <div class="tier-node elite" data-tier="elite">
+        <div class="tier-icon">👑</div>
+        <div class="tier-name">Elite</div>
+        <div class="tier-req">Integrity ≥ 800</div>
+        <div class="tier-unlock">Crown icon + Global league + Sponsor a league</div>
+      </div>
+    </div>
+
+    <div class="integrity-explainer">
+      <div class="ie-title">Integrity Score (0–1000)</div>
+      <div class="ie-grid">
+        <div class="ie-col gains">
+          <div class="ie-col-title">📈 Gains</div>
+          <ul>
+            <li>Full clean week</li>
+            <li>No permission tampering</li>
+            <li>No rage-quit sessions</li>
+          </ul>
+        </div>
+        <div class="ie-divider"></div>
+        <div class="ie-col losses">
+          <div class="ie-col-title">📉 Losses</div>
+          <ul>
+            <li>Multiple violations in short window</li>
+            <li>Session abandonment</li>
+            <li>Permission disabling</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section pricing-section" id="pricing">
+    <div class="section-label">ACCESS</div>
+    <h2 class="section-title">Simple <span class="accent">Pricing</span></h2>
+
+    <div class="pricing-toggle-wrap">
+      <span>Monthly</span>
+      <div class="pricing-toggle" id="pricingToggle">
+        <div class="pt-knob" id="ptKnob"></div>
+      </div>
+      <span>Yearly <span class="save-badge">Save 30%</span></span>
+    </div>
+
+    <div class="pricing-cards">
+      <div class="price-card">
+        <div class="pc-tier">Starter</div>
+        <div class="pc-price"><span class="pc-curr">$</span><span class="pc-amt" data-monthly="4.99" data-yearly="3.49">4.99</span><span class="pc-per">/mo</span></div>
+        <ul class="pc-features">
+          <li>✓ KaizenOath setup</li>
+          <li>✓ App blocking enforcement</li>
+          <li>✓ Weekly leaderboard (friends)</li>
+          <li>✓ Bronze &amp; Silver tiers</li>
+          <li>✗ Private leagues</li>
+          <li>✗ Group graph</li>
+        </ul>
+        <button class="btn-outline-price">Choose Starter</button>
+      </div>
+      <div class="price-card featured">
+        <div class="pc-featured-badge">Most Popular</div>
+        <div class="pc-tier">Pro</div>
+        <div class="pc-price"><span class="pc-curr">$</span><span class="pc-amt" data-monthly="9.99" data-yearly="6.99">9.99</span><span class="pc-per">/mo</span></div>
+        <ul class="pc-features">
+          <li>✓ Everything in Starter</li>
+          <li>✓ Web DNS filtering</li>
+          <li>✓ Private leagues (FPL-style)</li>
+          <li>✓ Group graph mode</li>
+          <li>✓ Gold &amp; Elite tiers</li>
+          <li>✓ Forgiveness tokens</li>
+        </ul>
+        <button class="btn-primary">Choose Pro</button>
+      </div>
+      <div class="price-card">
+        <div class="pc-tier">Elite+</div>
+        <div class="pc-price"><span class="pc-curr">$</span><span class="pc-amt" data-monthly="19.99" data-yearly="13.99">19.99</span><span class="pc-per">/mo</span></div>
+        <ul class="pc-features">
+          <li>✓ Everything in Pro</li>
+          <li>✓ Global Elite league</li>
+          <li>✓ Sponsor a league</li>
+          <li>✓ Crown icon + prestige cosmetics</li>
+          <li>✓ Season archives + insights</li>
+          <li>✓ Priority support</li>
+        </ul>
+        <button class="btn-outline-price">Choose Elite+</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-lock">🔒</span>
+      <span class="brand-name">LOCKMATE</span>
+    </div>
+    <p class="footer-tagline">Your discipline. Engineered.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Support</a>
+      <a href="#">About</a>
+    </div>
+    <p class="footer-copy">© 2025 LockMate Inc. All rights reserved.</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-icon">🔒</div>
+      <h3 class="modal-title">Begin Your KaizenOath</h3>
+      <p class="modal-sub">LockMate is launching soon. Join the waitlist and get early access.</p>
+      <input type="email" class="modal-input" placeholder="your@email.com" id="modalEmail"/>
+      <button class="btn-primary modal-submit" id="modalSubmit">Lock Me In</button>
+      <p class="modal-fine">No spam. Just your accountability journey.</p>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
